@@ -1,6 +1,8 @@
+'use server';
+
 import { NextRequest, NextResponse } from "next/server";
 import {z} from "zod";
-import {prisma} from "@/prisma/client";
+import prisma from "@/prisma/lib/client";
 
 const issueSchema= z.object({
     title: z.string().min(5,'Title must be at least 5 characters long').max(100,'Title must be at most 100 characters long'),
